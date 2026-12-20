@@ -401,3 +401,18 @@ def thai_taksa_range(req: ThaiTaksaRangeRequest):
             status_code=500,
             detail=f"Thai Taksa 기간 계산 실패: {type(exc).__name__}: {exc}"
         )
+
+
+# Render's native Python service imports astro_api directly. Install the same
+# guarded routes as the Docker entrypoint, including the background job API.
+from astro_jobs_v1 import install_astro_jobs
+from profile_auto_api import install_profile_auto
+from vedic_api import install_vedic_api
+from prashna_api import install_prashna_api
+from cross_interpretation_api_v2 import install_cross_interpretation_api
+
+install_astro_jobs(app)
+install_profile_auto(app)
+install_vedic_api(app)
+install_prashna_api(app)
+install_cross_interpretation_api(app)
